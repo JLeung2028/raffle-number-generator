@@ -4,8 +4,8 @@ A Java application that generate unique raffle numbers, manages entries, and per
 
 ##Features
 
--Generate unique raffle numbers
--Store raffle entries
+-Generate unique raffle numbers 
+-Store raffle entries 
 -Select winners at random
 -Validate raffle entries
 
