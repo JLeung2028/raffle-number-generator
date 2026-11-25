@@ -12,19 +12,41 @@ public class Raffle {
 	}
 	
 	public void addEntry(String name) {
-		Entry entry = new Entry(name, raffleNumbers.remove(0));
+		int raffleNumber = generateRaffleNumber();
+		Entry entry = new Entry(name, raffleNumber);
+		
 		entriesList.add(entry);
+		raffleNumbers.add(raffleNumber);
 	}
 	
 	public int generateRaffleNumber() {
+		if (entriesList.size() == 200) {
+			throw new IllegalStateException("Raffle is full");
+		}
+		
+		int number = (int)(Math.random() * 200) + 1;
+
+	    if (raffleNumbers.contains(number)) {
+	        return generateRaffleNumber();
+	    }
+
+	    return number;
 		
 	}
 	
 	public Entry pickWinner() {
+		if (entriesList.isEmpty()) {
+			throw new IllegalStateException("No entries in raffle");
+		}
 		
+		int winningPerson = (int)(Math.random() * entriesList.size());
+		return entriesList.remove(winningPerson);
 	}
 	
-	public Entry displayEntries () {
-		
+	public void displayEntries () {	
+		for (Entry entry: entriesList) {
+			String message = entry.getName() + " : " + entry.getRaffleNumber();
+			System.out.println(message);
+		}
 	}
 }
